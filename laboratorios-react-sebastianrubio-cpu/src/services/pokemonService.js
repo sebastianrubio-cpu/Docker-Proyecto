@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8000/api/';
+const getBaseUrl = () => {
+    return `http://${window.location.hostname}:8000/api/`;
+};
 
 const getAuthHeaders = (isMultipart = false) => {
     const token = localStorage.getItem('access_token');
@@ -13,24 +15,24 @@ const getAuthHeaders = (isMultipart = false) => {
 
 export const getPokemons = async () => {
     try {
-        const response = await axios.get(`${API_BASE_URL}pokemons/`, {
+        const response = await axios.get(`${getBaseUrl()}pokemons/`, {
             headers: getAuthHeaders()
         });
         return response.data;
     } catch (error) {
-        console.error('❌', error);
+        console.error(error);
         throw error;
     }
 };
 
 export const fetchPokemonById = async (id) => {
     try {
-        const response = await axios.get(`${API_BASE_URL}pokemons/${id}/`, {
+        const response = await axios.get(`${getBaseUrl()}pokemons/${id}/`, {
             headers: getAuthHeaders()
         });
         return response.data;
     } catch (error) {
-        console.error('❌', error);
+        console.error(error);
         throw error;
     }
 };
@@ -45,7 +47,7 @@ export const savePokemon = async (pokemonData, id = null) => {
         });
 
         const pokemonId = id || pokemonData.id;
-        const url = pokemonId ? `${API_BASE_URL}pokemons/${pokemonId}/` : `${API_BASE_URL}pokemons/`;
+        const url = pokemonId ? `${getBaseUrl()}pokemons/${pokemonId}/` : `${getBaseUrl()}pokemons/`;
         const method = pokemonId ? 'put' : 'post';
 
         const response = await axios({
@@ -56,7 +58,7 @@ export const savePokemon = async (pokemonData, id = null) => {
         });
         return response.data;
     } catch (error) {
-        console.error('❌', error);
+        console.error(error);
         throw error;
     }
 };
@@ -71,12 +73,12 @@ export const updatePokemon = async (id, pokemonData) => {
 
 export const deletePokemon = async (id) => {
     try {
-        const response = await axios.delete(`${API_BASE_URL}pokemons/${id}/`, {
+        const response = await axios.delete(`${getBaseUrl()}pokemons/${id}/`, {
             headers: getAuthHeaders()
         });
         return response.data;
     } catch (error) {
-        console.error('❌', error);
+        console.error(error);
         throw error;
     }
 };

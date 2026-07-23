@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../api';
 
 const LoginForm = ({ onLoginSuccess, onNavigateRegister }) => {
     const [username, setUsername] = useState('');
@@ -19,7 +19,7 @@ const LoginForm = ({ onLoginSuccess, onNavigateRegister }) => {
             params.append('username', username);
             params.append('password', password);
 
-            const response = await axios.post('http://localhost:8000/api/oauth/token/', params, {
+            const response = await api.post('/oauth/token/', params, {
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded'
                 }
@@ -42,7 +42,7 @@ const LoginForm = ({ onLoginSuccess, onNavigateRegister }) => {
             <div className="tech-login-card">
                 <div className="scanner-line-effect"></div>
                 <div className="tech-card-header">
-                    <h2>SYSTEM ACCESS</h2>
+                    <h2> SYSTEM ACCESS</h2>
                     <p>AUTENTICACIÓN REQUERIDA (OAUTH 2.0)</p>
                 </div>
                 
@@ -50,7 +50,7 @@ const LoginForm = ({ onLoginSuccess, onNavigateRegister }) => {
                     <div className="tech-input-field">
                         <input 
                             type="text" 
-                            placeholder="ID DE USUARIO"
+                            placeholder=" ID DE USUARIO"
                             value={username} 
                             onChange={(e) => setUsername(e.target.value)} 
                             required 
@@ -60,7 +60,7 @@ const LoginForm = ({ onLoginSuccess, onNavigateRegister }) => {
                     <div className="tech-input-field">
                         <input 
                             type="password" 
-                            placeholder="CLAVE DE ENTRADA"
+                            placeholder=" CLAVE DE ENTRADA"
                             value={password} 
                             onChange={(e) => setPassword(e.target.value)} 
                             required 
@@ -72,7 +72,7 @@ const LoginForm = ({ onLoginSuccess, onNavigateRegister }) => {
                     
                     <button type="submit" className="tech-submit-btn" disabled={isLoading}>
                         {isLoading && <span className="tech-spinner"></span>}
-                        {isLoading ? 'AUTENTICANDO...' : 'ENTRAR'}
+                        {isLoading ? ' AUTENTICANDO...' : 'ENTRAR'}
                     </button>
                     
                     {onNavigateRegister && (
@@ -82,7 +82,7 @@ const LoginForm = ({ onLoginSuccess, onNavigateRegister }) => {
                             onClick={onNavigateRegister}
                             disabled={isLoading}
                         >
-                            REGISTRO
+                            📝 REGISTRO
                         </button>
                     )}
                 </form>
